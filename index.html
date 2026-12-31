@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e12">
+<meta name="description" content="NEXUS — polski serwer Garry's Mod Half-Life 2 Roleplay. Wejdź do City 17 i napisz własną historię.">
+<title>NEXUS — Half-Life 2 Roleplay</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+:root{--bg:#070c10;--panel:#0d171d;--panel2:#111f27;--line:#24404a;--cyan:#83d9e8;--cyan2:#3e9eb1;--muted:#91a5ad;--white:#eaf3f5;--red:#bd5c55;--mono:'Share Tech Mono',monospace;--display:'Barlow Condensed',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:var(--bg);color:var(--white);font-family:var(--display);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#8bd6e2 4px);mix-blend-mode:screen}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.topline{height:3px;background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+header{height:76px;position:fixed;top:3px;left:0;right:0;z-index:20;background:#080e12eF;border-bottom:1px solid #28434b;backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 7.5%}
+.brand{font-family:var(--mono);font-size:23px;letter-spacing:5px;color:var(--cyan);font-weight:bold}.brand b{color:#f3f7f8}
+nav{display:flex;align-items:center;gap:27px}nav a{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:#b1c2c8;transition:.2s}nav a:hover{color:var(--cyan)}
+.nav-cta,.btn{border:1px solid var(--cyan2);background:var(--cyan);color:#061116;padding:12px 19px;font-family:var(--mono);font-size:11px;letter-spacing:1.4px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;transition:.25s;cursor:pointer}
+.nav-cta:hover,.btn:hover{background:#d7f7fc;transform:translateY(-2px);box-shadow:0 8px 28px #63c6d633}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--cyan);padding:8px 11px;font-size:20px}
+.hero{min-height:790px;height:100vh;max-height:1000px;display:flex;align-items:center;position:relative;padding:120px 10% 70px;overflow:hidden;background:linear-gradient(90deg,#050a0eeF 0%,#071016c9 48%,#07101655 100%),linear-gradient(0deg,#070c10 0%,transparent 35%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85') center/cover}
+.hero:after{content:"";position:absolute;right:8%;top:18%;width:360px;height:360px;border:1px solid #79d8e52b;border-radius:50%;box-shadow:0 0 0 35px #79d8e508,0 0 0 75px #79d8e506;pointer-events:none}
+.hero-inner{max-width:780px;position:relative;z-index:2}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:4px;margin-bottom:24px}.eyebrow:before{content:"";display:inline-block;width:35px;height:1px;background:var(--cyan);vertical-align:middle;margin-right:13px}
+h1{font-size:clamp(76px,13vw,164px);line-height:.8;letter-spacing:5px;font-weight:900;color:#f1f7f8;text-shadow:0 0 40px #7ed7e522}
+h1 span{color:var(--cyan)}
+.hero-sub{font-family:var(--mono);font-size:clamp(12px,1.4vw,16px);letter-spacing:3px;color:#a6bbc2;margin-top:25px}
+.hero-copy{font-size:21px;line-height:1.5;color:#b7c8ce;max-width:590px;margin:26px 0 32px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}.btn.outline{background:#08111699;color:var(--cyan);border-color:#5bb7c8}.btn.outline:hover{color:#061116;background:var(--cyan)}
+.hero-meta{position:absolute;bottom:40px;left:10%;right:10%;display:flex;justify-content:space-between;gap:20px;color:#82969e;font-family:var(--mono);font-size:10px;letter-spacing:1.6px;z-index:2}
+.hero-meta strong{color:var(--cyan);font-weight:normal}
+section{padding:105px 10%;position:relative}
+.section-kicker{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--cyan);margin-bottom:13px}
+h2{font-size:clamp(38px,5vw,62px);line-height:1;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+h2 span{color:var(--cyan)}
+.lead{font-size:19px;color:var(--muted);max-width:700px;line-height:1.55;margin-top:18px}
+.about{background:#0b141a;border-top:1px solid #1c3038;border-bottom:1px solid #1c3038}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:45px}
+.card{background:linear-gradient(145deg,#13232b,#0c151b);border:1px solid #213b45;padding:29px;position:relative;overflow:hidden;min-height:205px;transition:.25s}
+.card:before{content:"";position:absolute;left:0;top:0;width:3px;height:0;background:var(--cyan);transition:.25s}.card:hover{border-color:#4b91a0;transform:translateY(-4px)}.card:hover:before{height:100%}
+.num{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:2px;margin-bottom:23px}.card h3{font-size:25px;letter-spacing:1px;margin-bottom:10px}.card p{color:#9cafb6;font-size:17px;line-height:1.45}
+.server{background:radial-gradient(ellipse at 80% 30%,#12303a55,transparent 45%),#070c10}
+.serverbox{margin-top:42px;border:1px solid #31515b;background:#0b151b;padding:30px;display:grid;grid-template-columns:1.3fr 1fr;gap:35px;align-items:center}
+.server-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#78919a}.server-name{font-size:40px;font-weight:800;margin:8px 0}.server-name span{color:var(--cyan)}
+.ipline{font-family:var(--mono);font-size:15px;color:#c5d6db;margin:12px 0 22px;word-break:break-all}
+.status{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:#9eb2b9;letter-spacing:1px}.dot{width:8px;height:8px;border-radius:50%;background:#e2b35b;box-shadow:0 0 12px #e2b35b}
+.server-right{border-left:1px solid #29424b;padding-left:35px}.server-right p{font-size:17px;color:#a8bbc1;line-height:1.5;margin:12px 0 20px}
+.factions{background:#0b141a;border-top:1px solid #1c3038}.faction-card{min-height:245px}.faction-card h3{font-family:var(--mono);font-size:20px;color:var(--cyan);letter-spacing:1px}
+.faction-tag{display:inline-block;margin-top:20px;padding:5px 8px;border:1px solid #34525c;color:#8ba5ae;font:10px var(--mono);letter-spacing:1px}
+.admins{background:#070c10}.admin-card{min-height:160px}.admin-card .role{font-family:var(--mono);font-size:10px;color:var(--cyan);letter-spacing:2px;margin-bottom:13px}.admin-card h3{font-size:29px}
+.rules{background:#0b141a;border-top:1px solid #1c3038}.rule-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}.rule{padding:20px 22px;background:#101d24;border:1px solid #203942;display:flex;gap:17px}.rule b{font:13px var(--mono);color:var(--cyan)}.rule p{font-size:17px;color:#adbec4;line-height:1.4}
+.join{background:linear-gradient(110deg,#0d2028,#081116 65%);text-align:center;border-top:1px solid #31515b}.join .lead{margin:18px auto 30px}.join .actions{justify-content:center}
+footer{padding:30px 10%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#05090c;border-top:1px solid #1d3038;color:#71858d;font:10px var(--mono);letter-spacing:1px}footer strong{color:var(--cyan);font-size:15px;letter-spacing:3px}
+.recruit-note{font:11px var(--mono);color:#718a92;margin-top:18px;letter-spacing:1px}
+.copy-note{font:10px var(--mono);color:var(--cyan);margin-left:10px;opacity:0;transition:.2s}.copy-note.show{opacity:1}
+@media(max-width:850px){header{padding:0 5%}nav{gap:14px}nav a{font-size:9px}.grid{grid-template-columns:1fr 1fr}.serverbox{grid-template-columns:1fr}.server-right{border-left:0;border-top:1px solid #29424b;padding:25px 0 0}}
+@media(max-width:620px){header{height:66px}.menu{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;background:#081116;border-bottom:1px solid var(--line);padding:20px;flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{font-size:12px;padding:8px}.nav-cta{display:none}.hero{min-height:720px;padding:120px 7% 90px}.hero-meta{left:7%;right:7%;bottom:22px;flex-direction:column;gap:8px}.hero:after{right:-190px;top:22%}section{padding:75px 7%}.grid,.rule-list{grid-template-columns:1fr}.serverbox{padding:22px}.server-right{padding-top:22px}footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <a class="brand" href="#home">NEXUS<b>.</b></a>
+  <nav id="nav">
+    <a href="#home">STRONA GŁÓWNA</a><a href="#about">O SERWERZE</a><a href="#factions">FRAKCJE</a><a href="#rules">REGULAMIN</a>
+  </nav>
+  <a class="nav-cta" href="https://discord.gg/Jtm2fxw537" target="_blank" rel="noopener">DOŁĄCZ DO DISCORDA ↗</a>
+  <button class="menu" id="menu" aria-label="Otwórz menu">☰</button>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">TRANSMISJA NADAWANA // CITY 17</div>
+    <h1>NEXUS<span>.</span></h1>
+    <div class="hero-sub">HALF-LIFE 2 // ROLEPLAY // GARry's MOD</div>
+    <p class="hero-copy">Nowy porządek. Miasto pod kontrolą. Twoja historia dopiero się zaczyna. Wejdź do City 17 i zdecyduj, kim będziesz w świecie po Siedmiogodzinnej Wojnie.</p>
+    <div class="actions">
+      <a class="btn" href="steam://connect/89.144.32.13:23176">POŁĄCZ Z SERWEREM ↗</a>
+      <a class="btn outline" href="https://discord.gg/Jtm2fxw537" target="_blank" rel="noopener">SERWER DISCORD</a>
+    </div>
+  </div>
+  <div class="hero-meta"><span>SEKTOR: <strong>CITY 17</strong></span><span>PROTOKÓŁ: <strong>HL2RP</strong></span><span>STATUS: <strong>TRANSMISJA AKTYWNA</strong></span></div>
+</section>
+<section class="about" id="about">
+  <div class="section-kicker">01 // INFORMACJE</div><h2>WITAJ W <span>NEXUS</span></h2>
+  <p class="lead">NEXUS to projekt roleplay osadzony w uniwersum Half-Life 2. Stwórz postać, poznaj realia City 17 i współtwórz opowieść, w której liczą się konsekwencje, klimat i interakcje z innymi graczami.</p>
+  <div class="grid">
+    <article class="card"><div class="num">[ 01 ]</div><h3>ROLEPLAY</h3><p>Odgrywaj swoją postać, podejmuj decyzje i buduj wiarygodną historię w realiach okupowanego miasta.</p></article>
+    <article class="card"><div class="num">[ 02 ]</div><h3>ŚWIAT HALF-LIFE</h3><p>Poczuj atmosferę City 17, poznaj jego mieszkańców i odkrywaj realia świata podporządkowanego Kombinatowi.</p></article>
+    <article class="card"><div class="num">[ 03 ]</div><h3>SPOŁECZNOŚĆ</h3><p>Spotkaj innych graczy, rozwijaj wspólne wątki i bierz udział w wydarzeniach serwerowych.</p></article>
+  </div>
+</section>
+<section class="server" id="connect">
+  <div class="section-kicker">02 // ŁĄCZNOŚĆ</div><h2>WEJDŹ DO <span>CITY 17</span></h2>
+  <p class="lead">Połącz się z serwerem Garry's Mod lub dołącz do naszej społeczności na Discordzie.</p>
+  <div class="serverbox">
+    <div><div class="server-label">ADRES SERWERA // GAME NODE</div><div class="server-name">NEXUS <span>HL2RP</span></div><div class="ipline" id="ip">89.144.32.13:23176</div><div class="actions"><button class="btn" id="copy">KOPIUJ IP</button><a class="btn outline" href="steam://connect/89.144.32.13:23176">POŁĄCZ ↗</a><span class="copy-note" id="copied">SKOPIOWANO</span></div></div>
+    <div class="server-right"><div class="server-label">STATUS WĘZŁA</div><div class="status"><span class="dot"></span> STATUS NIEZWERYFIKOWANY</div><p>Ta strona nie pobiera jeszcze danych na żywo z serwera. Użyj przycisku połączenia lub odwiedź Discord, aby sprawdzić aktualne informacje.</p><a class="btn outline" href="https://discord.gg/Jtm2fxw537" target="_blank" rel="noopener">SPRAWDŹ NA DISCORDZIE ↗</a></div>
+  </div>
+</section>
+<section class="factions" id="factions">
+  <div class="section-kicker">03 // STRONY KONFLIKTU</div><h2>WYBIERZ SWOJĄ <span>DROGĘ</span></h2>
+  <p class="lead">Każda postać ma swoje miejsce w historii miasta. Poznaj przykładowe strony świata przedstawionego.</p>
+  <div class="grid">
+    <article class="card faction-card"><div class="num">FACTION // 01</div><h3>COMBINE</h3><p>Struktury okupacyjnej władzy. Porządek, hierarchia i kontrola wyznaczają codzienność pod rządami Kombinatu.</p><span class="faction-tag">THE UNIVERSAL UNION</span></article>
+    <article class="card faction-card"><div class="num">FACTION // 02</div><h3>CIVIL PROTECTION</h3><p>Jednostki ochrony cywilnej egzekwują narzucone zasady i patrolują ulice City 17.</p><span class="faction-tag">CIVIL ADMINISTRATION</span></article>
+    <article class="card faction-card"><div class="num">FACTION // 03</div><h3>RESISTANCE</h3><p>Ludzie, którzy nie porzucili nadziei. Ruch oporu próbuje zachować wolność i przyszłość ludzkości.</p><span class="faction-tag">FOR HUMANITY</span></article>
+    
+    
+    <article class="card faction-card"><div class="num">FACTION // 06</div><h3>TWOJA POSTAĆ</h3><p>Znajdź własne miejsce w City 17. Twórz relacje, podejmuj decyzje i rozwijaj swój wątek RP.</p><span class="faction-tag">YOUR STORY BEGINS</span></article>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <div class="section-kicker">05 // ZASADY OBOWIĄZUJĄCE</div><h2>REGULAMIN <span>W SKRÓCIE</span></h2>
+  <p class="lead">Poniższe punkty są ogólnym przypomnieniem dobrych zasad RP, a nie pełnym regulaminem serwera. Wiążący regulamin opublikuj na Discordzie.</p>
+  <div class="rule-list">
+    <div class="rule"><b>01</b><p>Szanuj innych graczy i członków administracji.</p></div>
+    <div class="rule"><b>02</b><p>Oddzielaj wiedzę gracza od wiedzy swojej postaci.</p></div>
+    <div class="rule"><b>03</b><p>Dbaj o logiczne, konsekwentne odgrywanie postaci.</p></div>
+    <div class="rule"><b>04</b><p>Nie utrudniaj innym rozgrywki i przestrzegaj poleceń administracji.</p></div>
+  </div>
+  <p class="recruit-note">PEŁNY REGULAMIN I AKTUALNE INFORMACJE: DISCORD NEXUS</p>
+</section>
+<section class="join" id="join">
+  <div class="section-kicker">06 // OTWARTY KANAŁ</div><h2>TWOJA HISTORIA <span>ZACZYNA SIĘ TERAZ</span></h2>
+  <p class="lead">Dołącz do społeczności NEXUS. Sprawdź ogłoszenia, poznaj zasady i przygotuj się do wejścia do City 17.</p>
+  <div class="actions"><a class="btn" href="https://discord.gg/Jtm2fxw537" target="_blank" rel="noopener">DOŁĄCZ DO DISCORDA ↗</a><a class="btn outline" href="steam://connect/89.144.32.13:23176">POŁĄCZ Z SERWEREM ↗</a></div>
+  <div class="recruit-note">NEXUS // HALF-LIFE 2 ROLEPLAY // POLSKA SPOŁECZNOŚĆ</div>
+</section>
+</main>
+<footer><strong>NEXUS.</strong><span>HALF-LIFE 2 ROLEPLAY // GARRY'S MOD COMMUNITY PROJECT</span><span>© 2026 NEXUS</span></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('copy').addEventListener('click',async()=>{
+ const ip=document.getElementById('ip').textContent.trim(),note=document.getElementById('copied');
+ try{await navigator.clipboard.writeText(ip);note.classList.add('show');setTimeout(()=>note.classList.remove('show'),1600)}
+ catch(e){window.prompt('Skopiuj adres serwera:',ip)}
+});
+</script>
+</body>
+</html>
